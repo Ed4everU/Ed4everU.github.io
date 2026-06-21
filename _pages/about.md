@@ -7,6 +7,8 @@ redirect_from:
   - /about.html
 ---
 
+{% include anime-hero.html %}
+
 ## About Me
 
 Hello! I'm Mingran Kong, a PhD student at the University of Cambridge in the Department of Materials Science and Metallurgy.

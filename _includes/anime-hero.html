@@ -1,0 +1,135 @@
+<!-- Animated hero banner powered by anime.js -->
+<div id="anime-hero" class="anime-hero">
+  <div class="anime-hero__atom">
+    <svg viewBox="0 0 200 200" width="160" height="160" aria-hidden="true">
+      <g class="anime-hero__orbits" fill="none" stroke="currentColor" stroke-width="1.5">
+        <ellipse cx="100" cy="100" rx="80" ry="32" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="80" ry="32" transform="rotate(60 100 100)"/>
+        <ellipse cx="100" cy="100" rx="80" ry="32" transform="rotate(120 100 100)"/>
+      </g>
+      <circle class="anime-hero__nucleus" cx="100" cy="100" r="9"/>
+      <circle class="anime-hero__electron e1" cx="180" cy="100" r="5"/>
+      <circle class="anime-hero__electron e2" cx="180" cy="100" r="5"/>
+      <circle class="anime-hero__electron e3" cx="180" cy="100" r="5"/>
+    </svg>
+  </div>
+  <div class="anime-hero__text">
+    <h1 class="anime-hero__name" aria-label="Mingran Kong">
+      <span class="letters">Mingran Kong</span>
+    </h1>
+    <p class="anime-hero__subtitle">PhD Student · Materials Science &amp; Solid State Physics · University of Cambridge</p>
+  </div>
+</div>
+
+<style>
+  .anime-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    flex-wrap: wrap;
+    padding: 1.5em 0 1em;
+    margin-bottom: 1em;
+    border-bottom: 1px solid #eee;
+  }
+  .anime-hero__atom { color: #2a7ae2; flex: 0 0 auto; }
+  .anime-hero__nucleus { fill: #d64545; }
+  .anime-hero__electron { fill: #2a7ae2; }
+  .anime-hero__text { flex: 1 1 240px; }
+  .anime-hero__name {
+    margin: 0 0 .2em;
+    font-size: 2.1em;
+    line-height: 1.1;
+  }
+  .anime-hero__name .letter { display: inline-block; }
+  .anime-hero__subtitle {
+    margin: 0;
+    color: #828282;
+    font-size: 1em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anime-hero * { animation: none !important; }
+  }
+</style>
+
+<script>
+  (function () {
+    function run() {
+      if (typeof anime === 'undefined') { return setTimeout(run, 60); }
+
+      var reduce = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { return; }
+
+      // Wrap each letter of the name in its own span for staggered reveal
+      var nameEl = document.querySelector('.anime-hero__name .letters');
+      if (nameEl) {
+        nameEl.innerHTML = nameEl.textContent.replace(
+          /\S/g, "<span class='letter'>$&</span>"
+        );
+      }
+
+      var tl = anime.timeline({ easing: 'easeOutExpo' });
+
+      tl.add({
+        targets: '.anime-hero__nucleus',
+        scale: [0, 1],
+        opacity: [0, 1],
+        duration: 700
+      })
+      .add({
+        targets: '.anime-hero__orbits ellipse',
+        opacity: [0, 0.5],
+        strokeDashoffset: [anime.setDashoffset, 0],
+        duration: 900,
+        delay: anime.stagger(120)
+      }, '-=400')
+      .add({
+        targets: '.anime-hero__name .letter',
+        translateY: [20, 0],
+        opacity: [0, 1],
+        duration: 600,
+        delay: anime.stagger(40)
+      }, '-=600')
+      .add({
+        targets: '.anime-hero__subtitle',
+        translateX: [-15, 0],
+        opacity: [0, 1],
+        duration: 600
+      }, '-=400');
+
+      // Continuous orbit of the electrons around the nucleus
+      var orbits = [
+        { el: '.anime-hero__electron.e1', rot: 0,   dur: 2600 },
+        { el: '.anime-hero__electron.e2', rot: 60,  dur: 3200 },
+        { el: '.anime-hero__electron.e3', rot: 120, dur: 3800 }
+      ];
+      orbits.forEach(function (o) {
+        anime({
+          targets: o.el,
+          rx: 80, ry: 32,
+          loop: true,
+          duration: o.dur,
+          easing: 'linear',
+          update: (function () {
+            var node = document.querySelector(o.el);
+            var rad = o.rot * Math.PI / 180;
+            var cosR = Math.cos(rad), sinR = Math.sin(rad);
+            return function (anim) {
+              var t = anim.progress / 100 * Math.PI * 2;
+              // point on a 80x32 ellipse, then rotated by o.rot around center
+              var x = 80 * Math.cos(t);
+              var y = 32 * Math.sin(t);
+              node.setAttribute('cx', 100 + x * cosR - y * sinR);
+              node.setAttribute('cy', 100 + x * sinR + y * cosR);
+            };
+          })()
+        });
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run);
+    } else {
+      run();
+    }
+  })();
+</script>
