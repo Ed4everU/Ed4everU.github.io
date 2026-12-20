@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stepwise Refinement and Label-Free Error Ranking for Kohn–Sham Hamiltonians · Mingran Kong</title><meta name="description" content="Mingran Kong, PhD student in Materials Science and Metallurgy at the University of Cambridge.">
+<link rel="stylesheet" href="/assets/site.css?v=1797756761"><script src="/assets/site.js?v=1797756761"></script></head><body>
+<header class="nav"><div><a class="me" href="/">Mingran Kong</a><nav aria-label="Main"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a></nav><button id="menu" aria-expanded="false">Menu</button><button id="theme" aria-label="Switch colour theme">Dark</button></div></header>
+<main>
+<article class="post"><div class="col">
+<img class="mark l" src="/assets/logo/hive-light.svg" alt="HIVE"><img class="mark d" src="/assets/logo/hive-dark.svg" alt="">
+<p class="kind">arXiv:2612.29050</p>
+<h1>Stepwise Refinement and Label-Free Error Ranking for Kohn–Sham Hamiltonians</h1>
+<p class="auth">Mingran Kong and Bartomeu Monserrat</p>
+<p class="aff">Department of Materials Science and Metallurgy, University of Cambridge</p>
+<p class="links"><a href="https://arxiv.org/pdf/2612.29050">Download PDF</a><a href="https://arxiv.org/abs/2612.29050">arXiv</a><a href="#cite">Cite</a></p>
+
+<h2>Abstract</h2>
+<p class="abs">Machine-learned Kohn–Sham Hamiltonians can bypass costly self-consistent density functional theory (DFT) calculations, but their practical use requires identifying predictions with large errors that should be recomputed with DFT. In this work, we introduce HIVE (Hamiltonian Iterative Velocity Estimator), an equivariant Hamiltonian prediction model that also provides an error ranking that needs no field evaluations beyond the prediction rollout. During training, the model sees one randomly sampled point on a deterministic path from zero to the target Hamiltonian. At inference, we repeatedly apply the same field to its evolving Hamiltonian prediction, a process we call the rollout. With this strategy, averaging the stepwise estimates gives the final Hamiltonian, while their dispersion provides a label-free score for ranking likely failures. We test HIVE across four periodic benchmarks with PBE and HSE06 labels, and the results improve the best reported Hamiltonian mean absolute error on three and match it on the fourth. More steps improve accuracy without retraining, mainly because the finer rollout produces better estimates rather than because averaging cancels noise. On newly DFT-labelled structural shifts, the dispersion ranks per-structure error with Spearman correlations of 0.98–0.99 across all three PBE systems. Overall, HIVE provides both an accurate Hamiltonian prediction and a practical uncertainty signal without training a separate model.</p>
+
+<h2>Stepwise estimates of one target</h2>
+</div><figure><a href="fig1.svg"><img src="fig1.svg" alt="Geometry of the stepwise estimates, panels a to d"></a>
+<figcaption><b>Fig. 1 | Geometry of the stepwise estimates.</b> <b>a</b>, Generative flow matching: conditional paths from noise to data can meet at the same (<i>x<sub>t</sub></i>, <i>t</i>), where the learned marginal velocity is the expectation of the conditional ones. <b>b</b>, Our setting: every structure leaves the same source <i>H&#771;</i><sub>0</sub> = 0 along a unit-time straight path of constant velocity <i>Q</i>(<i>S</i>), so conditioning on <i>S</i> leaves no competing target. <b>c</b>, The ball is Hamiltonian space, its centre <i>H&#771;</i><sub>0</sub> = 0; one ray per structure, angle labelling the structure and radius the path coordinate <i>t</i>. Sectors mark the training region (blue), unsampled in-distribution pockets (dashed) and an unsampled out-of-distribution region (hatched). Short arrows are the learned velocity: radial inside the training region, so the <i>K</i> estimates agree and averaging helps; scattered outside it, so the same average exposes their disagreement. <b>d</b>, A <i>K</i>-step rollout (<i>K</i> = 6) chains estimates <i>q<sub>k</sub></i>/<i>K</i> and ends at <i>q&#772;</i> = <i>H&#771;</i><sup>(<i>K</i>)</sup>; the coarser <i>K</i> = 3 rollout (grey) is drawn landing farther from <i>Q</i>. <i>D<sub>M</sub></i> is the spread of one sample’s <i>q<sub>k</sub></i>; the disc is a population quantity, centred at <i>Q</i> + <i>b</i> with radius &radic;(<i>r&sigma;</i><sup>2</sup>), the residual that averaging cannot remove (Proposition 2).</figcaption></figure><div class="col">
+
+<h2>One shared vector field</h2>
+</div><figure><a href="fig2.svg"><img src="fig2.svg" alt="Interaction block and the Euler rollout that reuses it"></a>
+<figcaption><b>Fig. 2 | One shared vector field produces both the stepwise estimates and the Hamiltonian prediction.</b> <b>Left:</b> one constituent <i>SO</i>(3)-equivariant interaction block <i>B<sub>&theta;</sub></i>; one or more such blocks form the interaction network &Phi;<sub><i>&theta;</i></sub>. <b>Right:</b> the complete &Phi;<sub><i>&theta;</i></sub> is reused at every integration step; starting from <i>H&#771;</i><sup>(0)</sup> = 0, each Euler step decodes a target estimate <i>q<sub>k</sub></i> and updates the Hamiltonian state. Since every <i>q<sub>k</sub></i> estimates the same constant target velocity, their masked dispersion defines the stepwise-consistency score <i>D<sub>M</sub></i>(<i>S</i>) in Eq. (8); it is a label-free uncertainty score, not a calibrated estimate of predictive error.</figcaption></figure><div class="col">
+
+<h2>Test-set accuracy</h2>
+<div class="tw"><table>
+<caption><b>Table 1 | Test-set accuracy.</b> Hamiltonian MAE (meV) reported in the literature alongside ours at <i>K</i> = 8.</caption>
+<thead><tr><th>Method</th><th>Monolayer<br>graphene</th><th>Monolayer<br>MoS<sub>2</sub></th><th>Bilayer<br>graphene (PBE)</th><th>Bilayer<br>graphene (HSE)</th></tr></thead>
+<tbody>
+<tr><td>DeepH</td><td>2.10</td><td>1.00</td><td>1.9‡</td><td>–</td></tr>
+<tr><td>DeepH-E3</td><td>0.40</td><td>0.46</td><td>0.41‡</td><td>–</td></tr>
+<tr><td>HamGNN</td><td>0.35‡</td><td>1.20‡</td><td>–</td><td>–</td></tr>
+<tr><td>DeePTB</td><td>0.14</td><td>0.14</td><td>–</td><td>–</td></tr>
+<tr><td>DeepH-2</td><td>0.12</td><td>0.21</td><td>0.17</td><td>–</td></tr>
+<tr><td>Hot-Ham</td><td>0.07</td><td>0.12</td><td>0.15</td><td>–</td></tr>
+<tr><td>DeepH-hybrid</td><td>–</td><td>–</td><td>–</td><td>0.147</td></tr>
+<tr><td>HIVE (ours), <i>K</i> = 8</td><td>0.0665</td><td>0.0626</td><td>0.1172</td><td>0.1100</td></tr>
+</tbody></table></div>
+<p class="note">On monolayer graphene, Hot-Ham reports only two decimals, and at that precision it equals our 0.0665. ‡ Third-party retraining; dashes mark unavailable results.</p>
+
+<h2>Ranking prediction error under structural shift</h2>
+</div><figure><a href="fig3.svg"><img src="fig3.svg" alt="Temporal dispersion against true error for three systems"></a>
+<figcaption><b>Fig. 3 | Temporal dispersion against true error.</b> For each PBE/OpenMX benchmark, eighteen validation structures displaced by <i>&sigmaf;</i> &isin; {0, 0.03, 0.1, 0.3, 1} Å and relabelled with OpenMX: the label-free score <i>D<sub>M</sub></i> (<i>K</i> = 8) against the true per-structure MAE of the same predictions. Grey points are the in-distribution test split at the same <i>K</i>; dashed lines are log–log fits; <i>r<sub>s</sub></i> is the Spearman correlation over the 90 relabelled structures, with a bootstrap 95% interval over parent structures. The insets repeat the same comparison for a three-member deep ensemble of independently trained models, using the cross-member dispersion <i>D<sub>E</sub></i> in place of <i>D<sub>M</sub></i> and the error of the ensemble mean, so their absolute scale is not comparable with the main panels. Displacement and relabelling protocol, exact values and selective-prediction results: Appendix C.1; ensemble details: Appendix C.3.</figcaption></figure><div class="col">
+
+<h2>Why additional steps improve accuracy</h2>
+</div><figure><a href="fig4.svg"><img src="fig4.svg" alt="Decomposition of the gain from additional steps"></a>
+<figcaption><b>Fig. 4 | Where the gain from additional steps comes from.</b> For each system the reduction of the test-set terminal MSE relative to <i>K</i> = 1 is decomposed exactly, by Eqs. (12)–(13), into three parts, one per panel: <b>a</b>, the part due to a smaller stepwise variance, <i>&sigma;</i><sub>1</sub><sup>2</sup> &minus; <i>&sigma;<sub>K</sub></i><sup>2</sup> (dotted lines: the total reduction); <b>b</b>, the part removed by averaging over steps, (1 &minus; <i>r</i>)<i>&sigma;<sub>K</sub></i><sup>2</sup>(1 &minus; 1/<i>K</i>); <b>c</b>, the part due to a smaller common bias, &#8214;<i>b</i>&#8214;<sub>1</sub><sup>2</sup> &minus; &#8214;<i>b</i>&#8214;<sub><i>K</i></sub><sup>2</sup>. The three sum to the total reduction. Quantities are the bias-corrected estimates of Appendix A.2, whose sampling correction preserves the decomposition identity exactly.</figcaption></figure><div class="col">
+
+<h2 id="cite">Cite</h2>
+<pre>@misc{kong2026stepwise,
+  title={Stepwise Refinement and Label-Free Error Ranking for Kohn-Sham Hamiltonians},
+  author={Mingran Kong and Bartomeu Monserrat},
+  year={2026},
+  eprint={2612.29050},
+  archivePrefix={arXiv},
+  primaryClass={cond-mat.mtrl-sci}
+}</pre>
+</div></article>
+</main>
+<footer><span>Mingran Kong · Cambridge, United Kingdom</span><span><a href="mailto:mk2197@cam.ac.uk">mk2197@cam.ac.uk</a></span></footer>
+</body></html>
