@@ -61,7 +61,7 @@ tbody tr:last-child td{border-top:1px solid var(--rule);border-bottom:1.5px soli
 .note{font:13.5px/1.5 var(--sans);color:var(--muted);margin:0 0 38px}
 @media(max-width:640px){body{font-size:17px}.nums{grid-template-columns:1fr}.nums div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.post h1{font-size:28px}figure a{padding:12px}}
 
-.intro{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}canvas#ascii{display:block;width:clamp(240px,34vw,380px);cursor:crosshair}@media(max-width:600px){.intro{grid-template-columns:1fr}canvas#ascii{width:min(100%,340px)}}
+.intro{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}canvas#ascii{display:block;width:clamp(170px,21vw,240px);cursor:crosshair}@media(max-width:600px){.intro{grid-template-columns:1fr}canvas#ascii{width:min(70%,230px)}}
 
 .card a.go{display:block;text-decoration:none;margin-top:14px}.card a.go+a.go{margin-top:8px}.card a.go:hover{text-decoration:underline}
 .post .mark.d{display:none}[data-theme=dark] .post .mark.d{display:block}[data-theme=dark] .post .mark.l{display:none}
