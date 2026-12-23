@@ -68,3 +68,5 @@ tbody tr:last-child td{border-top:1px solid var(--rule);border-bottom:1.5px soli
 figure.fx{max-width:var(--text);margin:28px auto 34px}figure.fx a{margin:0 auto;padding:16px 20px}figure.fx:has(a[style*='44rem']){max-width:44rem}
 [data-theme=dark] canvas#ascii{border-color:#aab4ff}
 .nav .me img{display:block;height:24px;width:auto}
+.prew{position:relative}.prew pre{padding-right:44px}.copyb{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;color:var(--muted);background:transparent;border:0;border-radius:4px;cursor:pointer}.copyb:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}.copyb.ok{color:var(--link)}details .prew{margin-top:10px}details .prew pre{margin-top:0}
+.row>div{min-width:0}.prew{min-width:0}
